@@ -56,19 +56,19 @@ yc-final-project/
 ## Скриншоты
 
 ### 1. Виртуальная машина в Yandex Cloud
-![VM Overview](img/01-vm.png)
+![VM Overview](https://raw.githubusercontent.com/NekoYo1/yc-final-project/main/img/01-vm.png)
 
 ### 2. Образ в Container Registry
-![Container Registry](img/02-registry.png)
+![Container Registry](https://raw.githubusercontent.com/NekoYo1/yc-final-project/main/img/02-registry.png)
 
 ### 3. Управляемая БД MySQL
-![MySQL Cluster](img/03-mysql.png)
+![MySQL Cluster](https://raw.githubusercontent.com/NekoYo1/yc-final-project/main/img/03-mysql.png)
 
 ### 4. Удалённый Terraform state в Object Storage
-![S3 State](img/04-s3-state.png)
+![S3 State](https://raw.githubusercontent.com/NekoYo1/yc-final-project/main/img/04-s3-state.png)
 
 ### 5. Таблица блокировок в YDB (statelocking)
-![YDB Locks](img/05-ydb-locks.png)
+![YDB Locks](https://raw.githubusercontent.com/NekoYo1/yc-final-project/main/img/05-ydb-locks.png)
 
 ### 6. Работающее приложение (ответ по IP)
-![Curl Output](img/06-curl-working.png)
+![Curl Output](https://raw.githubusercontent.com/NekoYo1/yc-final-project/main/img/06-curl-working.png)
