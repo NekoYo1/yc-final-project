@@ -51,7 +51,7 @@ yc-final-project/
 │   └── vm.tf
 ├── .gitignore
 └── README.md
-
+```
 
 ## Скриншоты
 
