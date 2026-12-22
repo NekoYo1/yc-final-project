@@ -1,0 +1,42 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+
+packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - lsb-release
+
+write_files:
+  - path: /home/ubuntu/docker-compose.yml
+    owner: root:root
+    permissions: '0644'
+    content: |
+      services:
+        webapp:
+          image: cr.yandex/${registry_id}/webapp:latest
+          container_name: webapp
+          restart: always
+          ports:
+            - "80:5000"
+          environment:
+            DB_HOST: "${mysql_host}"
+            DB_USER: "appuser"
+            DB_PASSWORD: "${mysql_password}"
+            DB_NAME: "appdb"
+
+runcmd:
+  - mkdir -p /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg | tee /etc/apt/keyrings/docker.asc
+  - |
+    sh -c 'echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" > /etc/apt/sources.list.d/docker.list'
+  - apt-get update
+  - apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+  - systemctl enable docker
+  - systemctl start docker
+  - usermod -aG docker ubuntu
+  - |
+    TOKEN=$(curl -s -H "Metadata-Flavor: Google" http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+    echo "$TOKEN" | docker login --username iam --password-stdin cr.yandex
+  - cd /home/ubuntu && docker compose up -d

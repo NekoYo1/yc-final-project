@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  webapp:
+    image: cr.yandex/${REGISTRY_ID}/webapp:latest
+    container_name: webapp
+    restart: always
+    ports:
+      - "80:5000"
+    environment:
+      DB_HOST: "${MYSQL_HOST}"
+      DB_USER: "appuser"
+      DB_PASSWORD: "${MYSQL_PASSWORD}"
+      DB_NAME: "appdb"
