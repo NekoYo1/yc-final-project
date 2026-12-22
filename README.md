@@ -56,19 +56,19 @@ yc-final-project/
 ## Скриншоты
 
 ### 1. Виртуальная машина в Yandex Cloud
-![VM Overview](screenshots/01-vm.png)
+![VM Overview](img/01-vm.png)
 
 ### 2. Образ в Container Registry
-![Container Registry](screenshots/02-registry.png)
+![Container Registry](img/02-registry.png)
 
 ### 3. Управляемая БД MySQL
-![MySQL Cluster](screenshots/03-mysql.png)
+![MySQL Cluster](img/03-mysql.png)
 
 ### 4. Удалённый Terraform state в Object Storage
-![S3 State](screenshots/04-s3-state.png)
+![S3 State](img/04-s3-state.png)
 
 ### 5. Таблица блокировок в YDB (statelocking)
-![YDB Locks](screenshots/05-ydb-locks.png)
+![YDB Locks](img/05-ydb-locks.png)
 
 ### 6. Работающее приложение (ответ по IP)
-![Curl Output](screenshots/06-curl-working.png)
+![Curl Output](img/06-curl-working.png)
